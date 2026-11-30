@@ -83,6 +83,9 @@
   .gp b{color:var(--ink);font-variant-numeric:tabular-nums}
   .interp{font-size:.9rem;color:var(--ink-2);border-left:2px solid var(--brass);padding-left:14px;line-height:1.55}
   .interp b{color:var(--ink)}
+  .expnote{margin-top:16px;font-size:.8rem;line-height:1.55;color:var(--muted);border-top:1px dashed var(--line);padding-top:13px}
+  .expnote b{color:var(--exp);font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+  .expnote em{font-style:normal;color:var(--ink-2)}
 
   .block{margin-top:26px}
   .chart-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px}
@@ -155,7 +158,7 @@
     <div class="intro">
       <p class="eyebrow">Clinical &ndash; actuarial tool</p>
       <h1>Life expectancy after traumatic brain injury</h1>
-      <p class="lede">A transparent estimate of remaining life years for a survivor of moderate-to-severe TBI, from walking and feeding ability and time since injury. It implements the peer-reviewed model of Bala (2026) and shows an experimental time-aware refinement. A decision aid for clinicians and medico-legal assessors, not a clinical or legal verdict.</p>
+      <p class="lede">A transparent estimate of remaining life years for a survivor of moderate-to-severe TBI, from walking and feeding ability and time since injury. It implements the peer-reviewed model of Bala (2026). A decision aid for clinicians and medico-legal assessors, not a clinical or legal verdict.</p>
     </div>
 
     <div class="calc">
@@ -191,22 +194,18 @@
         <div class="ph">Estimated remaining life years</div>
         <div class="reglab">General-population baseline</div>
         <div class="seg small" id="region" role="group" aria-label="General-population baseline" style="margin-bottom:20px">
-          <button type="button" data-v="US" aria-pressed="false">US</button>
-          <button type="button" data-v="Australia" aria-pressed="true">Australia</button>
+          <button type="button" data-v="US" aria-pressed="true">US</button>
+          <button type="button" data-v="Australia" aria-pressed="false">Australia</button>
           <button type="button" data-v="World" aria-pressed="false">World</button>
         </div>
         <div class="primary">
-          <span class="rl">Published method &middot; established estimate</span>
+          <span class="rl">Published method &middot; remaining life years</span>
           <div class="bignum" id="stYears">&ndash;</div>
           <div class="rsub">more years &middot; to about age <b id="stAge">&ndash;</b></div>
         </div>
-        <div class="secondary">
-          <span class="rl">Time-aware refinement <span class="tag">experimental</span></span>
-          <div class="midnum" id="taYears">&ndash;</div>
-          <div class="rsub">more years &middot; <span id="diff"></span> vs published &middot; conditional on survival to today</div>
-        </div>
-        <div class="gp">General population (<span id="gpRegion">Australia</span>) at this age and sex: <b id="gpTile">&ndash;</b> more years</div>
+        <div class="gp">General population (<span id="gpRegion">US</span>) at this age and sex: <b id="gpTile">&ndash;</b> more years</div>
         <div class="interp" id="interp"></div>
+        <p class="expnote" id="expnote"></p>
       </div>
     </div>
 
@@ -215,38 +214,31 @@
       <canvas id="chart" width="1040" height="300" aria-label="Projected survival curve"></canvas>
       <div class="legend">
         <span><i class="sw" style="border-top-color:var(--ink)"></i> Published method</span>
-        <span><i class="sw" style="border-top-color:var(--brass);border-top-style:dashed"></i> Time-aware (experimental)</span>
         <span><i class="sw" style="border-top-color:var(--muted);border-top-style:dotted"></i> General population</span>
       </div>
     </div>
 
     <div class="example">
       <p class="eyebrow">Worked example</p>
-      <h2>A long-term survivor with severe disability</h2>
-      <p>A 45-year-old man is assessed 6 years after a severe TBI. He uses a wheelchair but feeds himself (does not walk, feeds self). Entering male, age 45, that category, 6 years since injury, with the Australian baseline, the calculator returns:</p>
+      <h2>A survivor with severe residual disability</h2>
+      <p>A 45-year-old man uses a wheelchair but feeds himself (does not walk, feeds self). Entering male, age 45, that category, with the United States baseline, the calculator returns:</p>
       <div class="figs">
         <div class="fig"><div class="k">Published method</div><div class="v">21.2 yrs</div></div>
-        <div class="fig"><div class="k">Time-aware (experimental)</div><div class="v">32.4 yrs</div></div>
-        <div class="fig"><div class="k">General population</div><div class="v">37.8 yrs</div></div>
+        <div class="fig"><div class="k">General population</div><div class="v">34.7 yrs</div></div>
       </div>
-      <p>The <b>published method projects about 21 more years</b>, to roughly age 66. The experimental time-aware refinement, which credits the six years already survived, projects longer, but this figure is <b>conditional on survival to the assessment and is not yet validated for formal use</b>. For a medico-legal report, the published-method estimate is the defensible basis; the time-aware figure is shown to indicate the direction and scale of the adjustment the underlying research suggests for long-term survivors.</p>
+      <p>The <b>published method projects about 21 more years</b>, to roughly age 66, against a general-population average of about 35 years at the same age. The difference reflects the elevated long-term mortality that follows a severe brain injury. This published-method estimate is the defensible basis for a formal opinion. The author's research on time since injury (see <b>How it works</b>) suggests the figure may understate survival for people who have already survived many years, which is an active area of validation.</p>
     </div>
 
     <details>
       <summary>How it works and what it is based on</summary>
       <div class="note">
         <p>The <b>published method</b> reproduces the life-expectancy algorithm of Bala (2026). It sets a yearly death rate from current age, sex, and a four-level walking-and-feeding category, floors it at the general-population rate, and integrates it through a standard life table. The reconstruction matches the algorithm's published figures to within about 0.35 years on average.</p>
-        <p>The <b>time-aware refinement</b> applies a time-since-injury adjustment estimated from the United States TBIMS National Database (15,523 one-year survivors of moderate-to-severe TBI, followed for up to 25 years). In that cohort, the ongoing death rate at a given age and ability was markedly lower for people who had already survived longer. The refinement credits that pattern. It is labelled experimental because:</p>
-        <ul>
-          <li>it is a research proposal, not yet externally validated or peer-reviewed as a replacement for the published method;</li>
-          <li>it describes the better outlook of survivors who have <b>already reached</b> the assessment point, which reflects survivor selection as well as any genuine change in risk;</li>
-          <li>the largest adjustments apply to long-term survivors in the most dependent categories, where the supporting data are sparsest.</li>
-        </ul>
         <p>The <b>general-population baseline</b> can be set to the United States, Australia, or the world average; it is used both for the comparison shown and as the floor below which an estimate cannot fall. The United States baseline reproduces the published algorithm exactly; the Australian and world baselines are localised adaptations.</p>
+        <p>The <b>experimental note</b> beneath the estimate comes from the author's capstone research, which used the United States TBIMS National Database (15,523 one-year survivors, followed for up to 25 years) to show that the ongoing death rate at a given age and ability is lower among people who have already survived longer. Applied to an individual, this suggests longer survival for long-term survivors. It is shown for reference only: it reflects survivor selection as well as any genuine change in risk, the largest adjustments rest on the sparsest data, and it is not yet externally validated. It should not be used as a formal estimate.</p>
       </div>
     </details>
 
-    <p class="disclaimer"><b>Not a clinical or legal verdict.</b> These are population-average estimates for research and planning. They describe averages across many people with the same profile, not an individual outcome, and should support rather than replace the judgement of a treating clinician or an independent medical examiner. For formal medico-legal use, the published-method estimate is the defensible basis; the time-aware refinement is experimental and conditional on survival to the point of assessment.</p>
+    <p class="disclaimer"><b>Not a clinical or legal verdict.</b> These are population-average estimates for research and planning. They describe averages across many people with the same profile, not an individual outcome, and should support rather than replace the judgement of a treating clinician or an independent medical examiner.</p>
   </div>
 </main>
 
@@ -262,7 +254,7 @@
   <p class="foot-fine">
     Assoc. Prof. Vaidya Bala &mdash; MBBS, FAFRM (RACP), FESO, CIME, AFRACMA. Shellharbour Private Consulting Suites, 27 Captain Cook Drive, Barrack Heights NSW 2529.<br>
     Australasian Medicolegal Services is operated by The Trustee for Victorian Neuro &amp; Ortho Rehab Services Pty Ltd &middot; ABN 49 344 093 742.<br>
-    The life-expectancy calculator is a research decision aid implementing Bala (2026) with an experimental time-aware refinement. Information on this site is general and does not constitute medical or legal advice.
+    The life-expectancy calculator is a research decision aid implementing Bala (2026). Information on this site is general and does not constitute medical or legal advice.
   </p>
 </footer>
 
@@ -295,7 +287,7 @@ function lArr(mu){const q=mu.map(m=>1-Math.exp(-m));q[q.length-1]=1;const l=[1];
 function LEfromL(l,age){let T=0;for(let x=age;x<l.length-1;x++)T+=.5*(l[x]+l[x+1]);return T/l[age];}
 
 // ---------- UI ----------
-const S={region:"Australia",sex:"Female",age:40,cat:"walks well",tsi:5};
+const S={region:"US",sex:"Female",age:40,cat:"walks well",tsi:5};
 const $=id=>document.getElementById(id);
 function segHandler(id,key){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   S[key]=b.dataset.v;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));render();});}
@@ -307,18 +299,17 @@ $("cat").addEventListener("change",e=>{S.cat=e.target.value;
 
 const r1=x=>x.toFixed(1);
 function render(){
-  const stL=lArr(muArr(S.region,S.sex,S.cat,S.age,null)), taL=lArr(muArr(S.region,S.sex,S.cat,S.age,S.tsi)), gpL=lArr(MU[S.region][S.sex]);
-  const st=LEfromL(stL,S.age), ta=LEfromL(taL,S.age), gp=LEfromL(gpL,S.age);
+  const stL=lArr(muArr(S.region,S.sex,S.cat,S.age,null)), gpL=lArr(MU[S.region][S.sex]);
+  const st=LEfromL(stL,S.age), gp=LEfromL(gpL,S.age);
+  const ta=LEfromL(lArr(muArr(S.region,S.sex,S.cat,S.age,S.tsi)),S.age);
   $("stYears").textContent=r1(st); $("stAge").textContent=Math.round(S.age+st);
-  $("taYears").textContent=r1(ta);
   $("gpTile").textContent=r1(gp); $("gpRegion").textContent=S.region;
-  const d=ta-st, sign=d>=0?"+":"−";
-  $("diff").textContent=sign+r1(Math.abs(d))+" yrs";
-  $("interp").innerHTML=`For a person of this profile, the established method projects about <b>${r1(st)} years</b>. The experimental refinement, crediting ${S.tsi} year${S.tsi==1?"":"s"} already survived, projects <b>${r1(ta)} years</b>; treat it as indicative of direction, not as a formal figure.`;
-  draw(stL,taL,gpL);
+  $("interp").innerHTML=`For a person of this profile, the established method projects about <b>${r1(st)} years</b> of remaining life. This is the defensible basis for a formal estimate.`;
+  $("expnote").innerHTML=`<b>Experimental</b> &nbsp;<em>Time since injury.</em> The author’s capstone research suggests a person who has already survived ${S.tsi} year${S.tsi==1?"":"s"} may outlive this figure, on the order of ${r1(ta)} years, conditional on survival. Shown for reference only; it is not yet validated and is not a formal estimate (see How it works).`;
+  draw(stL,gpL);
 }
 function cvar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
-function draw(stL,taL,gpL){
+function draw(stL,gpL){
   const cv=$("chart"),dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth||1040,H=300;
   cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
   const padL=44,padR=14,padT=12,padB=28,x0=S.age,x1=Math.min(105,S.age+72);
@@ -332,7 +323,7 @@ function draw(stL,taL,gpL){
   g.fillText("age",W-padR-8,H-padB+8);
   const curve=(l,col,dash,wd)=>{g.strokeStyle=col;g.lineWidth=wd;g.setLineDash(dash);g.beginPath();
     const a0=Math.floor(x0);for(let a=a0;a<=x1;a++){const p=l[a]/l[a0];a===a0?g.moveTo(X(a),Y(p)):g.lineTo(X(a),Y(p));}g.stroke();g.setLineDash([]);};
-  curve(gpL,muted,[1,3],1.3); curve(taL,brass,[6,4],1.8); curve(stL,ink,[],2.4);
+  curve(gpL,muted,[1,3],1.3); curve(stL,ink,[],2.4);
 }
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",render);
 new ResizeObserver(()=>render()).observe($("chart"));
