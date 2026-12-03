@@ -3,36 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Life Expectancy Calculator — Australasian Medicolegal Services</title>
-<meta name="description" content="A transparent calculator for remaining life expectancy after moderate-to-severe traumatic brain injury, implementing the peer-reviewed model of Bala (2026), with US, Australian and world general-population baselines. A research decision aid by Assoc. Prof. Vaidya Bala.">
+<title>TBI Life Expectancy Assessment — Australasian Medicolegal Services</title>
+<meta name="description" content="A formal estimate of remaining life expectancy after moderate-to-severe traumatic brain injury, prepared individually by Assoc. Prof. Vaidya Bala using the peer-reviewed Bala (2026) model. Provided as a medico-legal assessment for $1,450 + GST (AUD) per report.">
 <link rel="canonical" href="https://australasianmedicolegal.com.au/calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Australasian Medicolegal Services">
-<meta property="og:title" content="Life Expectancy Calculator — Traumatic Brain Injury">
-<meta property="og:description" content="A transparent decision aid for remaining life expectancy after moderate-to-severe traumatic brain injury, implementing the peer-reviewed Bala (2026) model.">
+<meta property="og:title" content="TBI Life Expectancy Assessment — Australasian Medicolegal Services">
+<meta property="og:description" content="A formal life-expectancy assessment after moderate-to-severe traumatic brain injury, using the peer-reviewed Bala (2026) model. $1,450 + GST (AUD) per report.">
 <meta property="og:url" content="https://australasianmedicolegal.com.au/calculator/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313243a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%239a7635' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Life Expectancy Calculator — Traumatic Brain Injury",
-  "description": "A transparent calculator for remaining life expectancy after moderate-to-severe traumatic brain injury, implementing the peer-reviewed model of Bala (2026).",
+  "@type": "Service",
+  "serviceType": "Traumatic brain injury life-expectancy assessment",
+  "name": "TBI Life Expectancy Assessment",
+  "description": "A formal, individually prepared estimate of remaining life expectancy after moderate-to-severe traumatic brain injury, using the peer-reviewed model of Bala (2026), issued as a written report for medico-legal use.",
   "url": "https://australasianmedicolegal.com.au/calculator/",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Web browser",
-  "isAccessibleForFree": true,
-  "author": {
-    "@type": "Person",
-    "name": "Vaidya Bala",
-    "honorificPrefix": "Assoc. Prof.",
-    "jobTitle": "Rehabilitation Physician"
-  },
-  "publisher": {
+  "provider": {
     "@type": "ProfessionalService",
     "name": "Australasian Medicolegal Services",
     "url": "https://australasianmedicolegal.com.au/"
+  },
+  "areaServed": { "@type": "Country", "name": "Australia" },
+  "offers": {
+    "@type": "Offer",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "1450.00",
+      "priceCurrency": "AUD",
+      "valueAddedTaxIncluded": false
+    },
+    "description": "Per assessment. GST applies in addition."
   }
 }
 </script>
@@ -76,54 +79,23 @@
   h1{font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.08;text-wrap:balance}
   .lede{color:var(--ink-2);font-size:1.08rem;margin:16px 0 0}
 
-  .calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-  @media (max-width:760px){.calc{grid-template-columns:1fr}}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px}
-  .panel h2{font-size:1.02rem;margin-bottom:4px}
-  .ph{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:20px;font-weight:500}
-  .field{margin-bottom:22px}
-  .field:last-child{margin-bottom:0}
-  .lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:10px;color:var(--ink)}
-  .seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .seg button{flex:1;border:0;border-right:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-weight:600;padding:10px 6px;cursor:pointer;font-size:.9rem}
-  .seg button:last-child{border-right:0}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-  .seg.small button{padding:8px 4px;font-size:.82rem}
-  .srow{display:flex;align-items:center;gap:16px}
-  input[type=range]{flex:1;accent-color:var(--brass);height:3px;min-width:0}
-  .num{font-family:var(--serif);font-weight:600;font-size:1.25rem;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
-  .unit{color:var(--muted);font-size:.8rem;margin-left:-10px}
-  .opts{display:flex;flex-direction:column;gap:8px}
-  .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:3px;padding:12px 14px;cursor:pointer;background:var(--paper)}
-  .opt:hover{border-color:var(--brass-soft)}
-  .opt input{margin:3px 0 0;accent-color:var(--brass);width:16px;height:16px;flex:none}
-  .opt.sel{border-color:var(--brass);background:#f3ede1}
-  .opt .ot{font-weight:600;font-size:.9rem;display:block}
-  .opt .od{color:var(--muted);font-size:.8rem;display:block;margin-top:2px}
-
-  .reglab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
-  .primary{margin-bottom:18px}
-  .rl{font-size:.82rem;color:var(--muted);font-weight:600}
-  .bignum{font-family:var(--serif);font-weight:600;font-size:clamp(2.8rem,8vw,3.6rem);line-height:1;color:var(--ink);margin:6px 0 2px;font-variant-numeric:tabular-nums}
-  .rsub{color:var(--muted);font-size:.92rem}
-  .rsub b{color:var(--ink);font-variant-numeric:tabular-nums}
-  .secondary{border-top:1px solid var(--line);padding-top:16px;margin-bottom:16px}
-  .midnum{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1;color:var(--brass);margin:5px 0 2px;font-variant-numeric:tabular-nums}
-  .tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:#efe7f0;color:var(--exp);padding:2px 7px;border-radius:2px;font-weight:500;margin-left:7px;vertical-align:middle}
-  .gp{background:var(--paper-2);border-radius:3px;padding:11px 14px;font-size:.88rem;color:var(--muted);margin-bottom:16px}
-  .gp b{color:var(--ink);font-variant-numeric:tabular-nums}
-  .interp{font-size:.9rem;color:var(--ink-2);border-left:2px solid var(--brass);padding-left:14px;line-height:1.55}
-  .interp b{color:var(--ink)}
-  .expnote{margin-top:16px;font-size:.8rem;line-height:1.55;color:var(--muted);border-top:1px dashed var(--line);padding-top:13px}
-  .expnote b{color:var(--exp);font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-  .expnote em{font-style:normal;color:var(--ink-2)}
-
-  .block{margin-top:26px}
-  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px}
-  canvas{width:100%;height:auto;display:block}
-  .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:12px}
-  .legend span{display:inline-flex;align-items:center;gap:8px}
-  .sw{width:18px;height:0;border-top-width:2px;border-top-style:solid;display:inline-block}
+  /* paid-service offer */
+  .offer{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:4px;padding:30px;margin-bottom:26px}
+  .offer h2{font-size:1.5rem;margin-bottom:12px}
+  .offer p{color:var(--ink-2);font-size:1rem;margin:0 0 16px;max-width:72ch}
+  .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:20px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price .pk{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;width:100%}
+  .price .pv{font-family:var(--serif);font-weight:600;font-size:2.4rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .price .pv .gst{font-size:1rem;font-weight:500;color:var(--brass);letter-spacing:0}
+  .price .pn{font-size:.85rem;color:var(--muted)}
+  .reqbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:2px;font-weight:600;font-size:.95rem}
+  .reqbtn:hover{background:var(--ink-2)}
+  .reqbtn svg{width:18px;height:18px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+  .paybtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:transparent;color:var(--ink);border:1px solid var(--brass);padding:13px 22px;border-radius:2px;font-weight:600;font-size:.95rem}
+  .paybtn:hover{background:var(--brass);color:#fff;border-color:var(--brass)}
+  .paybtn svg{width:18px;height:18px}
+  .offer-fine{font-size:.86rem;color:var(--muted);margin:16px 0 0;max-width:74ch}
 
   .example{background:var(--ink);color:var(--paper);border-radius:4px;padding:30px;margin-top:26px}
   .example .eyebrow{color:var(--brass-soft)}
@@ -187,72 +159,35 @@
 <main>
   <div class="wrap">
     <div class="intro">
-      <p class="eyebrow">Clinical &ndash; actuarial tool</p>
+      <p class="eyebrow">Clinical &ndash; actuarial assessment</p>
       <h1>Life expectancy after traumatic brain injury</h1>
-      <p class="lede">A transparent estimate of remaining life years for a survivor of moderate-to-severe TBI, from walking and feeding ability and time since injury. It implements the peer-reviewed model of Bala (2026). A decision aid for clinicians and medico-legal assessors, not a clinical or legal verdict.</p>
+      <p class="lede">A formal estimate of remaining life expectancy for a survivor of moderate-to-severe traumatic brain injury, prepared individually from sex, current age, walking and feeding ability and time since injury, using the peer-reviewed model of Bala (2026). Provided as a professional medico-legal assessment on request &mdash; the fee and how to instruct are below.</p>
     </div>
 
-    <div class="calc">
-      <div class="panel">
-        <div class="ph">The person</div>
-        <div class="field">
-          <label class="lab">Sex</label>
-          <div class="seg" id="sex" role="group" aria-label="Sex">
-            <button type="button" data-v="Female" aria-pressed="true">Female</button>
-            <button type="button" data-v="Male" aria-pressed="false">Male</button>
-          </div>
-        </div>
-        <div class="field">
-          <label class="lab" for="age">Current age</label>
-          <div class="srow"><input type="range" id="age" min="16" max="90" value="40" step="1"><span class="num" id="ageOut">40</span><span class="unit">yrs</span></div>
-        </div>
-        <div class="field">
-          <label class="lab">Walking and feeding ability now</label>
-          <div class="opts" id="cat">
-            <label class="opt sel"><input type="radio" name="c" value="walks well" checked><span><span class="ot">Walks well</span><span class="od">Walks independently</span></span></label>
-            <label class="opt"><input type="radio" name="c" value="some walking"><span><span class="ot">Some walking</span><span class="od">Walks with difficulty or only a short distance</span></span></label>
-            <label class="opt"><input type="radio" name="c" value="no walk, self-feeds"><span><span class="ot">Does not walk, feeds self</span><span class="od">Uses a wheelchair but eats independently</span></span></label>
-            <label class="opt"><input type="radio" name="c" value="no walk, fed by others"><span><span class="ot">Does not walk, fed by others</span><span class="od">Needs help with both walking and eating</span></span></label>
-          </div>
-        </div>
-        <div class="field">
-          <label class="lab" for="tsi">Years since injury</label>
-          <div class="srow"><input type="range" id="tsi" min="1" max="40" value="5" step="1"><span class="num" id="tsiOut">5</span><span class="unit">yrs</span></div>
-        </div>
+    <section class="offer" aria-labelledby="offer-h">
+      <p class="eyebrow">Professional service</p>
+      <h2 id="offer-h">Prepared on request, not self-service</h2>
+      <p>Each life-expectancy assessment is prepared individually by Assoc. Prof. Vaidya Bala for the specific person and matter, using the peer-reviewed Bala (2026) model described below, and issued as a written report suitable for medico-legal use. It is not a free online calculator.</p>
+      <div class="price">
+        <div class="pk">Fee per assessment</div>
+        <div class="pv">$1,450 <span class="gst">+ GST</span></div>
+        <div class="pn">AUD &mdash; $1,595 incl. GST</div>
       </div>
-
-      <div class="panel">
-        <div class="ph">Estimated remaining life years</div>
-        <div class="reglab">General-population baseline</div>
-        <div class="seg small" id="region" role="group" aria-label="General-population baseline" style="margin-bottom:20px">
-          <button type="button" data-v="US" aria-pressed="true">US</button>
-          <button type="button" data-v="Australia" aria-pressed="false">Australia</button>
-          <button type="button" data-v="World" aria-pressed="false">World</button>
-        </div>
-        <div class="primary">
-          <span class="rl">Published method &middot; remaining life years</span>
-          <div class="bignum" id="stYears">&ndash;</div>
-          <div class="rsub">more years &middot; to about age <b id="stAge">&ndash;</b></div>
-        </div>
-        <div class="gp">General population (<span id="gpRegion">US</span>) at this age and sex: <b id="gpTile">&ndash;</b> more years</div>
-        <div class="interp" id="interp"></div>
-        <p class="expnote" id="expnote"></p>
+      <div class="cta-row">
+        <a class="reqbtn" href="mailto:admin@australasianmedicolegal.com.au?subject=Life-expectancy%20assessment%20request">Request an assessment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="paybtn" href="https://buy.stripe.com/4gM8wQ2OHdEXaIK0j9gIo03" target="_blank" rel="noopener">Pay now &mdash; A$1,595 incl. GST
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-    </div>
-
-    <div class="block chart-card">
-      <div class="ph">Projected survival by age</div>
-      <canvas id="chart" width="1040" height="300" aria-label="Projected survival curve"></canvas>
-      <div class="legend">
-        <span><i class="sw" style="border-top-color:var(--ink)"></i> Published method</span>
-        <span><i class="sw" style="border-top-color:var(--muted);border-top-style:dotted"></i> General population</span>
-      </div>
-    </div>
+      <p class="offer-fine">Please include a letter of instruction and the relevant clinical records with your enquiry. The fee is confirmed in writing before any work begins, and payment can be made online once scope and fee are agreed.</p>
+    </section>
 
     <div class="example">
       <p class="eyebrow">Worked example</p>
       <h2>A survivor with severe residual disability</h2>
-      <p>A 45-year-old man uses a wheelchair but feeds himself (does not walk, feeds self). Entering male, age 45, that category, with the United States baseline, the calculator returns:</p>
+      <p>Take a 45-year-old man who uses a wheelchair but feeds himself (does not walk, feeds self). For this profile, against the United States general-population baseline, the method returns:</p>
       <div class="figs">
         <div class="fig"><div class="k">Published method</div><div class="v">21.2 yrs</div></div>
         <div class="fig"><div class="k">General population</div><div class="v">34.7 yrs</div></div>
@@ -265,7 +200,7 @@
       <div class="note">
         <p>The <b>published method</b> reproduces the life-expectancy algorithm of Bala (2026). It sets a yearly death rate from current age, sex, and a four-level walking-and-feeding category, floors it at the general-population rate, and integrates it through a standard life table. The reconstruction matches the algorithm's published figures to within about 0.35 years on average.</p>
         <p>The <b>general-population baseline</b> can be set to the United States, Australia, or the world average; it is used both for the comparison shown and as the floor below which an estimate cannot fall. The United States baseline reproduces the published algorithm exactly; the Australian and world baselines are localised adaptations.</p>
-        <p>The <b>experimental note</b> beneath the estimate comes from the author's capstone research, which used the United States TBIMS National Database (15,523 one-year survivors, followed for up to 25 years) to show that the ongoing death rate at a given age and ability is lower among people who have already survived longer. Applied to an individual, this suggests longer survival for long-term survivors. It is shown for reference only: it reflects survivor selection as well as any genuine change in risk, the largest adjustments rest on the sparsest data, and it is not yet externally validated. It should not be used as a formal estimate.</p>
+        <p>The <b>experimental extension</b> of the method comes from the author's capstone research, which used the United States TBIMS National Database (15,523 one-year survivors, followed for up to 25 years) to show that the ongoing death rate at a given age and ability is lower among people who have already survived longer. Applied to an individual, this suggests longer survival for long-term survivors. It is noted for reference only: it reflects survivor selection as well as any genuine change in risk, the largest adjustments rest on the sparsest data, and it is not yet externally validated. It is not used as a formal estimate.</p>
       </div>
     </details>
 
@@ -278,87 +213,15 @@
     <div class="l"><svg class="mk"><use href="#seal"/></svg><b>Australasian Medicolegal Services</b></div>
     <nav class="foot-nav" aria-label="Footer">
       <a href="/">Home</a><a href="/#about">About</a><a href="/#services">Services</a>
-      <a href="/#location">Location</a><a href="/calculator/">Life Expectancy Calculator</a>
+      <a href="/#location">Location</a><a href="/calculator/">Life Expectancy Assessment</a>
       <a href="mailto:admin@australasianmedicolegal.com.au">Contact</a>
     </nav>
   </div>
   <p class="foot-fine">
     Assoc. Prof. Vaidya Bala &mdash; MBBS, FAFRM (RACP), FESO, CIME, AFRACMA. Shellharbour Private Consulting Suites, 27 Captain Cook Drive, Barrack Heights NSW 2529.<br>
     Australasian Medicolegal Services is operated by The Trustee for Victorian Neuro &amp; Ortho Rehab Services Pty Ltd &middot; ABN 49 344 093 742.<br>
-    The life-expectancy calculator is a research decision aid implementing Bala (2026). Information on this site is general and does not constitute medical or legal advice.
+    The life-expectancy assessment implements the peer-reviewed Bala (2026) model and is provided as a professional service. Information on this site is general and does not constitute medical or legal advice.
   </p>
 </footer>
-
-<script>
-// ---------- validated engine (reproduces Bala 2026 Table 2) ----------
-const K=0.0004576862850009928;
-const REG={
- US:{M:{0:.00622,1:.00042,5:.00013,10:.00013,15:.00044,20:.00099,25:.00137,30:.0017,35:.002,40:.0024,45:.00334,50:.00493,55:.00731,60:.01071,65:.01477,70:.02166,75:.0342,80:.0543,85:.08966,90:.15328,95:.2422,100:.34524,110:.6},
-    F:{0:.00517,1:.00034,5:.0001,10:.00011,15:.00021,20:.00039,25:.00052,30:.0007,35:.00098,40:.00144,45:.00226,50:.00334,55:.005,60:.00742,65:.01099,70:.0168,75:.0274,80:.04512,85:.07826,90:.14023,95:.22904,100:.33286,110:.6}},
- Australia:{M:{0:.0032,1:.00022,5:.00008,10:.00008,15:.00024,20:.00048,25:.00058,30:.00066,35:.0008,40:.00105,45:.00155,50:.0024,55:.00385,60:.0062,65:.0098,70:.0157,75:.0262,80:.0455,85:.082,90:.143,95:.225,100:.32,110:.6},
-    F:{0:.0025,1:.00017,5:.00006,10:.00007,15:.00015,20:.00017,25:.00021,30:.00029,35:.00044,40:.00069,45:.00105,50:.0016,55:.00248,60:.00378,65:.006,70:.0098,75:.0168,80:.0305,85:.0575,90:.108,95:.185,100:.28,110:.6}},
- World:{M:{0:.023,1:.0016,5:.0006,10:.0005,15:.0009,20:.0015,25:.0018,30:.0021,35:.0025,40:.0033,45:.0047,50:.0068,55:.01,60:.0152,65:.0232,70:.0355,75:.0545,80:.086,85:.134,90:.205,95:.295,100:.4,110:.72},
-    F:{0:.019,1:.0014,5:.0005,10:.0004,15:.0006,20:.0008,25:.001,30:.0012,35:.0016,40:.0022,45:.0032,50:.0047,55:.007,60:.0108,65:.017,70:.027,75:.043,80:.071,85:.118,90:.19,95:.285,100:.395,110:.72}}
-};
-const RG={"walks well":1.0,"some walking":1.5,"no walk, self-feeds":2.8,"no walk, fed by others":21.1};
-const RHO={"walks well":1.06,"some walking":1.06,"no walk, self-feeds":1.06,"no walk, fed by others":1.04};
-const AMBU=new Set(["walks well","some walking"]);
-const PHI={a:1.4874,b:1.1156,c:0.7512,d:0.4373,e:0.3079};
-const AGES=Array.from({length:111},(_,i)=>i);
-function interpQ(Q){const xs=Object.keys(Q).map(Number).sort((a,b)=>a-b),ys=xs.map(a=>Math.log(Q[a]));
-  return AGES.map(x=>{if(x<=xs[0])return Math.min(Math.exp(ys[0]),.99);if(x>=xs[xs.length-1])return Math.min(Math.exp(ys[ys.length-1]),.99);
-  let i=0;while(xs[i+1]<x)i++;const t=(x-xs[i])/(xs[i+1]-xs[i]);return Math.min(Math.exp(ys[i]+t*(ys[i+1]-ys[i])),.99);});}
-const MU={};for(const r in REG){MU[r]={Male:interpQ(REG[r].M).map(q=>-Math.log(1-q)),Female:interpQ(REG[r].F).map(q=>-Math.log(1-q))};}
-const Rs=(s,g)=>(s==="Male"&&AMBU.has(g))?1.5:1.0;
-function phiTau(t){return t<2?PHI.a:t<5?PHI.b:t<10?PHI.c:t<15?PHI.d:PHI.e;}
-function muArr(region,sex,g,age,tau0){return AGES.map(x=>{let b=K*Math.pow(RHO[g],x)*RG[g]*Rs(sex,g);
-  if(tau0!=null&&x>=age)b*=phiTau(tau0+(x-age));return Math.max(b,MU[region][sex][x]);});}
-function lArr(mu){const q=mu.map(m=>1-Math.exp(-m));q[q.length-1]=1;const l=[1];
-  for(let x=1;x<mu.length;x++)l[x]=l[x-1]*(1-q[x-1]);return l;}
-function LEfromL(l,age){let T=0;for(let x=age;x<l.length-1;x++)T+=.5*(l[x]+l[x+1]);return T/l[age];}
-
-// ---------- UI ----------
-const S={region:"US",sex:"Female",age:40,cat:"walks well",tsi:5};
-const $=id=>document.getElementById(id);
-function segHandler(id,key){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  S[key]=b.dataset.v;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));render();});}
-segHandler("sex","sex"); segHandler("region","region");
-$("age").addEventListener("input",e=>{S.age=+e.target.value;$("ageOut").textContent=S.age;render();});
-$("tsi").addEventListener("input",e=>{S.tsi=+e.target.value;$("tsiOut").textContent=S.tsi;render();});
-$("cat").addEventListener("change",e=>{S.cat=e.target.value;
-  [...document.querySelectorAll(".opt")].forEach(o=>o.classList.toggle("sel",o.querySelector("input").checked));render();});
-
-const r1=x=>x.toFixed(1);
-function render(){
-  const stL=lArr(muArr(S.region,S.sex,S.cat,S.age,null)), gpL=lArr(MU[S.region][S.sex]);
-  const st=LEfromL(stL,S.age), gp=LEfromL(gpL,S.age);
-  const ta=LEfromL(lArr(muArr(S.region,S.sex,S.cat,S.age,S.tsi)),S.age);
-  $("stYears").textContent=r1(st); $("stAge").textContent=Math.round(S.age+st);
-  $("gpTile").textContent=r1(gp); $("gpRegion").textContent=S.region;
-  $("interp").innerHTML=`For a person of this profile, the established method projects about <b>${r1(st)} years</b> of remaining life. This is the defensible basis for a formal estimate.`;
-  $("expnote").innerHTML=`<b>Experimental</b> &nbsp;<em>Time since injury.</em> The author’s capstone research suggests a person who has already survived ${S.tsi} year${S.tsi==1?"":"s"} may outlive this figure, on the order of ${r1(ta)} years, conditional on survival. Shown for reference only; it is not yet validated and is not a formal estimate (see How it works).`;
-  draw(stL,gpL);
-}
-function cvar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
-function draw(stL,gpL){
-  const cv=$("chart"),dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth||1040,H=300;
-  cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-  const padL=44,padR=14,padT=12,padB=28,x0=S.age,x1=Math.min(105,S.age+72);
-  const X=a=>padL+(a-x0)/(x1-x0)*(W-padL-padR),Y=p=>padT+(1-p)*(H-padT-padB);
-  const ink=cvar("--ink"),muted=cvar("--muted"),line=cvar("--line"),brass=cvar("--brass");
-  g.font="11px 'Public Sans',sans-serif";g.textBaseline="middle";
-  g.strokeStyle=line;g.fillStyle=muted;g.lineWidth=1;
-  for(let p=0;p<=1;p+=.25){g.beginPath();g.moveTo(padL,Y(p));g.lineTo(W-padR,Y(p));g.stroke();g.textAlign="right";g.fillText(Math.round(p*100)+"%",padL-7,Y(p));}
-  g.textAlign="center";g.textBaseline="top";const step=(x1-x0)>40?20:10;
-  for(let a=Math.ceil(x0/10)*10;a<=x1;a+=step)g.fillText(a,X(a),H-padB+8);
-  g.fillText("age",W-padR-8,H-padB+8);
-  const curve=(l,col,dash,wd)=>{g.strokeStyle=col;g.lineWidth=wd;g.setLineDash(dash);g.beginPath();
-    const a0=Math.floor(x0);for(let a=a0;a<=x1;a++){const p=l[a]/l[a0];a===a0?g.moveTo(X(a),Y(p)):g.lineTo(X(a),Y(p));}g.stroke();g.setLineDash([]);};
-  curve(gpL,muted,[1,3],1.3); curve(stL,ink,[],2.4);
-}
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change",render);
-new ResizeObserver(()=>render()).observe($("chart"));
-render();
-</script>
 </body>
 </html>
