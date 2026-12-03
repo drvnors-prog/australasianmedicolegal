@@ -91,6 +91,10 @@
   .reqbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:2px;font-weight:600;font-size:.95rem}
   .reqbtn:hover{background:var(--ink-2)}
   .reqbtn svg{width:18px;height:18px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+  .paybtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:transparent;color:var(--ink);border:1px solid var(--brass);padding:13px 22px;border-radius:2px;font-weight:600;font-size:.95rem}
+  .paybtn:hover{background:var(--brass);color:#fff;border-color:var(--brass)}
+  .paybtn svg{width:18px;height:18px}
   .offer-fine{font-size:.86rem;color:var(--muted);margin:16px 0 0;max-width:74ch}
 
   .example{background:var(--ink);color:var(--paper);border-radius:4px;padding:30px;margin-top:26px}
@@ -169,10 +173,15 @@
         <div class="pv">$1,450 <span class="gst">+ GST</span></div>
         <div class="pn">AUD &mdash; $1,595 incl. GST</div>
       </div>
-      <a class="reqbtn" href="mailto:admin@australasianmedicolegal.com.au?subject=Life-expectancy%20assessment%20request">Request an assessment
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <p class="offer-fine">Please include a letter of instruction and the relevant clinical records with your enquiry. The fee is confirmed in writing before any work begins.</p>
+      <div class="cta-row">
+        <a class="reqbtn" href="mailto:admin@australasianmedicolegal.com.au?subject=Life-expectancy%20assessment%20request">Request an assessment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="paybtn" href="https://buy.stripe.com/4gM8wQ2OHdEXaIK0j9gIo03" target="_blank" rel="noopener">Pay now &mdash; A$1,595 incl. GST
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="offer-fine">Please include a letter of instruction and the relevant clinical records with your enquiry. The fee is confirmed in writing before any work begins, and payment can be made online once scope and fee are agreed.</p>
     </section>
 
     <div class="example">
